@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --paper: #f4efe3;
+  --elev: #fbf7ee;
+  --ink: #14233d;
+  --muted: #3d4d68;
+  --line: #d7cdb8;
+  --navy: #0e1c36;
+  --on-navy: #f6f1e6;
+  --brass: #b8893a;
+  --on-brass: #1c1408;
+  --ok: #1d5c40;
+  --bad: #8c2e3b;
+  --on-bad: #fff8f7;
+  --soft: #efe4cc;
+  --rule: rgba(14, 28, 54, 0.06);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #0b1426;
+  --elev: #13233d;
+  --ink: #f4efe3;
+  --muted: #cbbfa6;
+  --line: #2c4060;
+  --navy: #070f1e;
+  --on-navy: #f4efe3;
+  --brass: #d4a656;
+  --on-brass: #1c1408;
+  --ok: #9ddec0;
+  --bad: #f0a8b2;
+  --on-bad: #1c1408;
+  --soft: #1a2d4c;
+  --rule: rgba(244, 239, 227, 0.06);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-elev: var(--elev);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-navy: var(--navy);
+  --color-on-navy: var(--on-navy);
+  --color-brass: var(--brass);
+  --color-on-brass: var(--on-brass);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --color-on-bad: var(--on-bad);
+  --color-soft: var(--soft);
+  --font-sans: var(--font-sora), "Segoe UI", sans-serif;
+  --font-display: var(--font-newsreader), Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--paper);
+  background-image: linear-gradient(90deg, var(--navy) 0 0.45rem, var(--brass) 0.45rem 0.62rem, transparent 0.62rem);
+  color: var(--ink);
+}
+
+::selection { background: #b8893a; color: #1c1408; }
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  background: var(--brass);
+  color: var(--on-brass);
+  padding: 0.5rem 1rem;
+}
+
+.skip-link:focus { top: 1rem; }
+
+.ledger th {
+  padding: 0.55rem 0.45rem;
+  border-bottom: 2px solid var(--navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ledger td {
+  padding: 0.75rem 0.45rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+@media print {
+  header, footer, nav, aside, .no-print { display: none !important; }
+  body { background: white; color: black; }
+  main { padding: 0 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
