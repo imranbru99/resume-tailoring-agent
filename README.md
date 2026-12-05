@@ -8,6 +8,16 @@ The public journal, pricing, and testimonials are the marketing site. They are n
 
 Website: https://imrandev.bd
 
+## Features
+
+- **Required phrases.** One phrase per line on the job post. Overlap is how many phrases appear in active bullets, divided by the count, times 100, rounded.
+- **Tailored draft.** Reorders bullets so matching ones come first. It does not invent an employer.
+- **What counts.** A phrase is a case-insensitive substring. It counts once even if two bullets contain it. Inactive bullets stay out.
+- **FIT_LINE job.** Files the score sentence and the ordered draft after the queue runs.
+- **Single-person desk.** Not a hiring screen. It does not rank applicants for an employer.
+- **Office.** Roles, audit, CSV, settings, and 
+pm run jobs like the other desks. Staff cannot edit roles or delete users.
+
 ## Stack
 
 Next.js 15 App Router, TypeScript, Tailwind CSS, ESLint, Prisma, SQLite, bcryptjs, and jose (httpOnly JWT). No paid APIs.
